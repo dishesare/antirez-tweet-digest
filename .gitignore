@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+antirez_digest_preview.html
+preview.html
+.vscode/
+.idea/
