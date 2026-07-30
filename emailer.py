@@ -280,8 +280,13 @@ def dispatch_email(tweets, config):
         )
 
     # 2. Try SMTP if credentials provided
-    smtp_server = config.get("SMTP_SERVER", "smtp.gmail.com")
-    smtp_port = int(config.get("SMTP_PORT", "587"))
+    smtp_server = config.get("SMTP_SERVER") or "smtp.gmail.com"
+    raw_port = config.get("SMTP_PORT") or "587"
+    try:
+        smtp_port = int(raw_port)
+    except ValueError:
+        smtp_port = 587
+
     smtp_user = config.get("SMTP_USERNAME")
     smtp_pass = config.get("SMTP_PASSWORD")
 
